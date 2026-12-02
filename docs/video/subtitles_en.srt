@@ -1,0 +1,31 @@
+1
+00:00:00,500 --> 00:00:06,000
+VKX Solana Markets and Alpha, presented by VKX Technologies using live CoinGecko Analyst and Solana RPC data.
+
+2
+00:00:06,500 --> 00:00:18,000
+Long-tail Solana tokens move fast, yet traders rarely see where off-chain market metrics end and on-chain token state begins.
+
+3
+00:00:18,500 --> 00:00:31,000
+Here our discovery dashboard queries live new pools and trending pools directly from CoinGecko Analyst Pro infrastructure.
+
+4
+00:00:31,500 --> 00:00:44,000
+Every pool entry carries explicit provenance tags, sliding-window rate limits, and stale-while-error caching against HTTP 429 limits.
+
+5
+00:00:44,500 --> 00:00:59,000
+When inspecting any Solana mint address, VKX queries Solana mainnet RPC directly to check Token-2022 versus SPL ownership and authorities.
+
+6
+00:00:59,500 --> 00:01:14,000
+CryptoShield computes a transparent zero-to-one-hundred risk score, rewarding revoked authorities and flagging incomplete telemetry honestly.
+
+7
+00:01:14,500 --> 00:01:28,000
+Users can attach a read-only Solana wallet without exposing private keys, while temporary API plans fall back cleanly after expiration.
+
+8
+00:01:28,500 --> 00:01:33,500
+VKX Solana Markets and Alpha: Apache-2.0 open source, live-validated on Solana, and ready for the Long Tail Hackathon.

@@ -1,0 +1,29 @@
+{
+  "name": "@vkx/solana-markets",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "description": "Solana Long-Tail token discovery, CoinGecko/GeckoTerminal market intelligence, direct Solana RPC verification, and explainable CryptoShield risk scoring extracted from VKX Wallet.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "demo:server": "tsx src/server.ts",
+    "example": "tsx examples/basic-discovery.ts",
+    "validate:live": "node --import tsx scripts/validate-coingecko-live.mjs",
+    "verify:public": "node scripts/verify-public.mjs"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.98.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.5",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VKX Solana Markets &amp; Alpha — CoinGecko Long-Tail + CryptoShield</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182235;
+      --border: #263248;
+      --text: #f3f6fc;
+      --muted: #98a6c0;
+      --accent: #14f195;
+      --accent-2: #9945ff;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --ok: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 20px;
+    }
+    .brand { display: flex; flex-direction: column; gap: 4px; }
+    .brand-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 13px; color: var(--muted); }
+    .wallet-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    button, input { font: inherit; }
+    .btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 14px; cursor: pointer; font-size: 13px; font-weight: 600;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary { background: linear-gradient(135deg, #14f195, #00c2a8); color: #051314; border: none; }
+    .banner {
+      display: none; margin-bottom: 16px; padding: 10px 14px; border-radius: 10px;
+      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a; font-size: 13px;
+    }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+      margin-bottom: 16px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 600;
+    }
+    .tab.active { background: rgba(20, 241, 149, 0.14); color: var(--accent); border-color: var(--accent); }
+    .search-box { display: flex; gap: 8px; flex: 1; max-width: 460px; min-width: 240px; }
+    .search-box input {
+      width: 100%; background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 9px 12px; border-radius: 10px; font-size: 13px;
+    }
+    .grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    }
+    .card-header {
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(38, 50, 72, 0.65); }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+    tr.token-row { cursor: pointer; }
+    tr.token-row:hover, tr.token-row.selected { background: rgba(255,255,255,0.04); }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      border: 1px solid var(--border); color: var(--muted);
+    }
+    .badge.low { color: #6ee7b7; border-color: rgba(16,185,129,0.5); background: rgba(16,185,129,0.12); }
+    .badge.moderate { color: #fde68a; border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.12); }
+    .badge.high, .badge.critical { color: #fca5a5; border-color: rgba(239,68,68,0.55); background: rgba(239,68,68,0.14); }
+    .badge.unverified { color: #cbd5e1; border-color: rgba(148,163,184,0.45); }
+    .badge.source { color: #c4b5fd; border-color: rgba(153,69,255,0.45); background: rgba(153,69,255,0.12); }
+    .detail-body { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .kv { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .kv .k { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .kv .v { font-size: 14px; font-weight: 600; margin-top: 2px; word-break: break-all; }
+    .factor {
+      display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px;
+      border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12px;
+    }
+    .pos { color: var(--ok); }
+    .neg { color: var(--danger); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="brand-title">VKX Technologies — Solana Markets &amp; Alpha</div>
+        <div class="brand-sub">Long-Tail Solana Discovery (CoinGecko / GeckoTerminal) + Direct Solana RPC Verification + Explainable CryptoShield</div>
+      </div>
+      <div class="wallet-bar">
+        <span id="walletStatus" class="badge">Wallet: Read-Only</span>
+        <button id="connectWalletBtn" class="btn primary" type="button">Connect Solana Wallet</button>
+      </div>
+    </header>
+
+    <div id="demoBanner" class="banner"></div>
+
+    <div class="controls">
+      <div class="tabs" id="categoryTabs">
+        <button class="tab active" data-cat="all" type="button">All</button>
+        <button class="tab" data-cat="new" type="button">New Pools</button>
+        <button class="tab" data-cat="trending" type="button">Trending</button>
+        <button class="tab" data-cat="volume" type="button">Top Volume</button>
+        <button class="tab" data-cat="liquidity" type="button">Liquidity</button>
+      </div>
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="Search symbol, name, or paste Solana mint address..." />
+        <button id="searchBtn" class="btn" type="button">Inspect</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <div class="card-header">
+          <span>Discovered Solana Markets</span>
+          <span id="statusBadge" class="badge">Loading...</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Asset</th>
+                <th>Price / 24h</th>
+                <th>Liquidity / Vol</th>
+                <th>CryptoShield</th>
+                <th>Sources</th>
+              </tr>
+            </thead>
+            <tbody id="tokenRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="card-header">
+          <span>Explainable Security &amp; Provenance</span>
+          <span id="detailCompleteness" class="badge">—</span>
+        </div>
+        <div id="detailBody" class="detail-body">
+          <div style="color:var(--muted);font-size:13px;">Select a token row or paste a Solana mint address to inspect CoinGecko metrics vs Solana RPC authorities.</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    let currentCategory = 'all';
+    let currentItems = [];
+    let selectedMint = null;
+
+    function fmtUsd(n) {
+      if (n === null || n === undefined || !Number.isFinite(n)) return '—';
+      if (n >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
+      if (n >= 1e3) return '$' + (n / 1e3).toFixed(1) + 'K';
+      if (n >= 1) return '$' + n.toFixed(2);
+      return '$' + n.toPrecision(4);
+    }
+
+    function fmtPct(n) {
+      if (n === null || n === undefined || !Number.isFinite(n)) return '—';
+      return (n >= 0 ? '+' : '') + n.toFixed(2) + '%';
+    }
+
+    function renderDetail(token) {
+      const box = document.getElementById('detailBody');
+      const compBadge = document.getElementById('detailCompleteness');
+      if (!token) {
+        compBadge.textContent = '—';
+        box.innerHTML = '<div style="color:var(--muted);font-size:13px;">No token selected.</div>';
+        return;
+      }
+      selectedMint = token.mint;
+      compBadge.textContent = 'Data: ' + token.security.dataCompleteness.toUpperCase();
+
+      const missingHtml = token.security.missingFields.length
+        ? '<div class="badge high">Missing fields: ' + token.security.missingFields.join(', ') + '</div>'
+        : '<div class="badge low">All core market + on-chain fields verified</div>';
+
+      const factorsHtml = token.security.factors.map(f =>
+        '<div class="factor"><span>[' + f.source + '] ' + f.label + '</span><strong>' + (f.delta >= 0 ? '+' + f.delta : f.delta) + '</strong></div>'
+      ).join('');
+
+      box.innerHTML = `
+        <div>
+          <div style="font-size:17px;font-weight:700;">${token.symbol} — ${token.name}</div>
+          <code>${token.mint}</code>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="badge ${token.security.riskLevel}">Risk: ${token.security.riskLevel.toUpperCase()} (${token.security.riskScore}/100)</span>
+          <span class="badge source">Market: ${token.provenance.marketDataSource}</span>
+          <span class="badge source">RPC: ${token.provenance.onchainDataSource}</span>
+        </div>
+        ${missingHtml}
+        <div class="kv-grid">
+          <div class="kv"><div class="k">Token Program (RPC)</div><div class="v">${token.onchain.tokenProgram}</div></div>
+          <div class="kv"><div class="k">Decimals / Supply</div><div class="v">${token.onchain.decimals ?? '—'} / ${token.onchain.supplyFormatted ?? '—'}</div></div>
+          <div class="kv"><div class="k">Mint Authority (RPC)</div><div class="v">${token.onchain.mintAuthority ? token.onchain.mintAuthority.slice(0,10)+'...' : 'Revoked (null)'}</div></div>
+          <div class="kv"><div class="k">Freeze Authority (RPC)</div><div class="v">${token.onchain.freezeAuthority ? token.onchain.freezeAuthority.slice(0,10)+'...' : 'Disabled (null)'}</div></div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px;text-transform:uppercase;">CryptoShield Score Breakdown</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">${factorsHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderRows() {
+      const tbody = document.getElementById('tokenRows');
+      if (!currentItems.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">No tokens matched current filter.</td></tr>';
+        renderDetail(null);
+        return;
+      }
+      tbody.innerHTML = currentItems.map((t, i) => `
+        <tr class="token-row ${selectedMint === t.mint ? 'selected' : ''}" data-idx="${i}">
+          <td><strong>${t.symbol}</strong><br><span style="color:var(--muted);font-size:12px;">${t.name}</span></td>
+          <td>${fmtUsd(t.priceUsd)}<br><span class="${(t.priceChange24hPct ?? 0) >= 0 ? 'pos' : 'neg'}">${fmtPct(t.priceChange24hPct)}</span></td>
+          <td>Liq: ${fmtUsd(t.liquidityUsd)}<br><span style="color:var(--muted);font-size:12px;">Vol: ${fmtUsd(t.volume24hUsd)}</span></td>
+          <td><span class="badge ${t.security.riskLevel}">${t.security.riskLevel} (${t.security.riskScore})</span></td>
+          <td><span class="badge source">${t.provenance.marketDataSource}</span><br><span class="badge">${t.provenance.onchainDataSource}</span></td>
+        </tr>
+      `).join('');
+
+      document.querySelectorAll('tr.token-row').forEach(tr => {
+        tr.addEventListener('click', () => {
+          const item = currentItems[Number(tr.getAttribute('data-idx'))];
+          renderDetail(item);
+          renderRows();
+        });
+      });
+
+      const active = currentItems.find(x => x.mint === selectedMint) || currentItems[0];
+      renderDetail(active);
+    }
+
+    async function loadMarkets() {
+      const q = document.getElementById('searchInput').value.trim();
+      const badge = document.getElementById('statusBadge');
+      badge.textContent = 'Fetching...';
+      const res = await fetch('/api/markets?category=' + encodeURIComponent(currentCategory) + '&q=' + encodeURIComponent(q));
+      const data = await res.json();
+      currentItems = data.items || [];
+      badge.textContent = (data.status || 'unknown').toUpperCase() + (data.isStaleCache ? ' (STALE)' : '');
+      const banner = document.getElementById('demoBanner');
+      if (data.isDemoFixture) {
+        banner.style.display = 'block';
+        banner.style.background = 'rgba(245, 158, 11, 0.12)';
+        banner.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+        banner.style.color = '#fde68a';
+        banner.textContent = 'DEMO DATASET — OFFLINE FIXTURE: Displaying reproducible local Solana fixture metrics alongside CryptoShield evaluation.';
+      } else {
+        banner.style.display = 'block';
+        banner.style.background = 'rgba(16, 185, 129, 0.12)';
+        banner.style.borderColor = 'rgba(16, 185, 129, 0.45)';
+        banner.style.color = '#a7f3d0';
+        banner.textContent = 'LIVE MODE — CoinGecko Analyst API + Solana Mainnet RPC: Market telemetry and on-chain authorities verified in real time.';
+      }
+      renderRows();
+    }
+
+    document.querySelectorAll('#categoryTabs .tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#categoryTabs .tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory = btn.getAttribute('data-cat');
+        void loadMarkets();
+      });
+    });
+
+    document.getElementById('searchBtn').addEventListener('click', () => void loadMarkets());
+    document.getElementById('searchInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') void loadMarkets();
+    });
+
+    document.getElementById('connectWalletBtn').addEventListener('click', async () => {
+      const status = document.getElementById('walletStatus');
+      const provider = window.solana || window.phantom?.solana;
+      if (provider && typeof provider.connect === 'function') {
+        try {
+          const resp = await provider.connect({ onlyIfTrusted: false });
+          const pk = resp?.publicKey?.toString?.() || 'Connected';
+          status.textContent = 'Wallet: ' + pk.slice(0, 6) + '...' + pk.slice(-4);
+          return;
+        } catch {}
+      }
+      status.textContent = 'Wallet: Read-Only Demo (No browser extension injected)';
+    });
+
+    void loadMarkets();
+  </script>
+</body>
+</html>

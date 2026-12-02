@@ -1,0 +1,16 @@
+VKX Solana Markets & Alpha
+Copyright 2026 VKX Technologies LTDA
+
+This product includes standalone software developed by VKX Technologies LTDA
+and prepared strictly for public hackathon/open-source distribution.
+
+Trademarks:
+"VKX", "VKX Technologies", "VKX Wallet", and "CryptoShield" are trademarks
+or proprietary service marks of VKX Technologies LTDA. Nothing in the Apache-2.0
+license grants permission to use these marks except as required for factual
+origin attribution under Section 6 of the License.
+
+Proprietary Exclusions:
+VKX Wallet mobile application source code, private backend proxies, curated
+moderation lists, customer databases, and payment rails remain strictly
+proprietary and are NOT part of this repository.
