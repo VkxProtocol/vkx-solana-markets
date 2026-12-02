@@ -13,6 +13,8 @@ test('Demo HTTP server serves HTML, health, markets, and rejects invalid mint ad
     assert.equal(htmlRes.status, 200);
     const html = await htmlRes.text();
     assert.match(html, /VKX Technologies/);
+    assert.match(html, /Market data provided by/);
+    assert.match(html, /https:\/\/www\.coingecko\.com\//);
 
     const healthRes = await fetch(`${base}/api/health`);
     assert.equal(healthRes.headers.get('x-content-type-options'), 'nosniff');
